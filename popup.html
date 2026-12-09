@@ -12,19 +12,62 @@
       background: #141414;
       color: #f3f3f3;
     }
-    h1 {
-      font-size: 14px;
-      margin: 0 0 10px;
-      font-weight: 600;
-    }
-    .row {
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
-    label {
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: 600;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pill.on {
+      background: rgba(46, 160, 67, 0.2);
+      color: #56d364;
+      border: 1px solid rgba(46, 160, 67, 0.45);
+    }
+    .pill.off {
+      background: rgba(110, 118, 129, 0.2);
+      color: #9da5b0;
+      border: 1px solid rgba(110, 118, 129, 0.45);
+    }
+    .toggle-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
       font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.15s ease;
+    }
+    .toggle-btn.on {
+      background: #2ea043;
+      color: #ffffff;
+    }
+    .toggle-btn.on:hover {
+      background: #35b24d;
+    }
+    .toggle-btn.off {
+      background: #30363d;
+      color: #e6edf3;
+    }
+    .toggle-btn.off:hover {
+      background: #3d444d;
+    }
+    label {
+      font-size: 12px;
+      color: #c9d1d9;
     }
     input[type="text"] {
       width: 100%;
@@ -43,8 +86,8 @@
       margin-top: 4px;
       line-height: 1.35;
     }
-    button {
-      margin-top: 10px;
+    .save-btn {
+      margin-top: 8px;
       width: 100%;
       padding: 7px 10px;
       border: none;
@@ -55,7 +98,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button:hover {
+    .save-btn:hover {
       background: #3a76d8;
     }
     .status {
@@ -67,12 +110,14 @@
   </style>
 </head>
 <body>
-  <h1>ChatGPT Auto Think</h1>
-
-  <div class="row">
-    <label for="enabled">Auto-select Think mode</label>
-    <input id="enabled" type="checkbox" />
+  <div class="header">
+    <h1>ChatGPT Auto Think</h1>
+    <span id="statePill" class="pill on">ON</span>
   </div>
+
+  <button id="toggleBtn" class="toggle-btn on" type="button">
+    Turn OFF
+  </button>
 
   <div>
     <label for="customSelector">Custom CSS selector (optional)</label>
@@ -82,7 +127,7 @@
     </div>
   </div>
 
-  <button id="save" type="button">Save</button>
+  <button id="saveBtn" class="save-btn" type="button">Save Selector</button>
   <div id="status" class="status"></div>
 
   <script src="popup.js"></script>
